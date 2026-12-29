@@ -18,11 +18,16 @@ def main():
            "PolitiFact fake and real files identical":
                Path("data/fnn/PolitiFact_fake_news_content.csv").read_bytes()
                == Path("data/fnn/PolitiFact_real_news_content.csv").read_bytes()}
+    real = d[(d["data"] == "isot") & (d["label"] == 0)]
+    out["share of real ISOT articles with curly quotes, by quarter"] = {
+        str(q): v for q, v in real["text"].str.contains("[“”‘’]").groupby(real["date"].dt.to_period("Q")).mean().items()}
     if Path("data/bsd/fake.csv").exists():
         import pandas as pd
         crawl = set(pd.read_csv("data/bsd/fake.csv")["text"].fillna("").str.strip())
         rest = wel[~wel.isin(set(isot) | set(mc))]
         out["share of McIntire fake articles from the BS Detector crawl"] = mc[1].isin(crawl).mean()
+        out["share of the other WELFake real articles that name Breitbart"] = float(
+            rest[0].str.contains("breitbart", case=False).mean())
         out["share of the other WELFake fake articles from that crawl"] = rest[1].isin(crawl).mean()
     Path("results/audit.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

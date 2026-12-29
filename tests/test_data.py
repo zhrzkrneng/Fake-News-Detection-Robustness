@@ -24,6 +24,12 @@ def test_full_removes_sources_and_links_but_keeps_the_story():
     assert not {"reuters", "https", "twitter", "user", "mail"} & set(out)
 
 
+def test_full_removes_broken_links_and_author_footers():
+    text = ("CANBERRA (AP) — He won the vote. https:  .  pic. twitter. com Follow Breitbart News on Twitter for more. "
+            "Follow Trent Baker on Twitter @Magnifi She will follow the rules.")
+    assert full(text) == "canberra he won the vote for more she will follow the rules"
+
+
 def article(i, words=60):
     rng = np.random.default_rng(i)
     return " ".join("".join(rng.choice(list("abcdefgh"), 6)) for _ in range(words))

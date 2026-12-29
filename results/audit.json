@@ -4,6 +4,17 @@
  "share of ISOT fake articles labelled 1 in WELFake": 1.0,
  "repeated texts within ISOT": 5628,
  "PolitiFact fake and real files identical": true,
+ "share of real ISOT articles with curly quotes, by quarter": {
+  "2016Q1": 0.9666095890410958,
+  "2016Q2": 0.9682274247491639,
+  "2016Q3": 0.9706498951781971,
+  "2016Q4": 0.9556509298998569,
+  "2017Q1": 0.9703703703703703,
+  "2017Q2": 0.9507481296758105,
+  "2017Q3": 0.3254507141184734,
+  "2017Q4": 0.15770935121008975
+ },
  "share of McIntire fake articles from the BS Detector crawl": 1.0,
+ "share of the other WELFake real articles that name Breitbart": 0.16072796934865902,
  "share of the other WELFake fake articles from that crawl": 0.993747557639703
 }
