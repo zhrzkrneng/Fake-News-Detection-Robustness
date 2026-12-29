@@ -37,7 +37,8 @@ def transfer_figure(d):
     style(ax)
     ax.grid(axis="x", color=GRID, lw=.8)
     ax.axvline(.5, color=SOFT, lw=1.5, ls=(0, (6, 4)), zorder=1)
-    ax.text(.5, -.72, "chance 0.5", color=SOFT, ha="center", fontsize=8)
+    ax.text(.5, -.72, "chance 0.5", color=SOFT, ha="center", va="center", fontsize=8,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
     for i, k in enumerate(CORPORA):
         a, b = m.loc[k, "raw"], m.loc[k, "full"]
         ax.plot([a, b], [i, i], color="#c2c2c2", lw=2, zorder=2)
@@ -53,7 +54,7 @@ def transfer_figure(d):
     ax.set_yticks(range(4), [CORPORA[k] + (" (own test part)" if k == "isot" else "") for k in CORPORA], color=INK)
     ax.set(xlim=(.2, 1.03), ylim=(3.5, -1), xlabel="ROC-AUC, mean of the seeds")
     ax.xaxis.label.set_color(SOFT)
-    ax.set_title("Trained on ISOT: perfect at home, near or below chance elsewhere", loc="left", color=INK, fontsize=11)
+    ax.set_title("Trained on ISOT: perfect at home, much weaker on other corpora", loc="left", color=INK, fontsize=11)
     ax.legend(frameon=False, ncols=2, loc="upper center", bbox_to_anchor=(.45, -.2), labelcolor=SOFT, fontsize=9)
     fig.savefig(RES / "figures/transfer.png", bbox_inches="tight", facecolor="white")
 
