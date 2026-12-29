@@ -13,9 +13,10 @@ source are removed, and when the model is tested on another corpus?
 - **Thorough cleaning helps, but does not solve it.** The same model then reaches 0.647 to 0.801 on
   other corpora. Its decision threshold still does not transfer: balanced accuracy there is only
   0.553 to 0.617.
+- **A pretrained language model falls into the same trap.** DistilBERT on raw ISOT text is right on all
+  400 sampled ISOT test articles, has a balanced accuracy of 0.515 to 0.525 elsewhere, and misses every disguised fake.
 
-*DistilBERT is still being trained; its results will be added.* Scores are mean ± standard deviation
-over five seeds, from [`results/tables.md`](results/tables.md), built from the raw runs in `results/`.
+Scores are mean ± standard deviation over five seeds (three for DistilBERT), from [`results/tables.md`](results/tables.md), built from the raw runs in `results/`.
 
 ![Trained on ISOT, tested on four corpora](results/figures/transfer.png)
 
@@ -54,6 +55,11 @@ Models: length only, style only (14 features such as sentence length, capitals a
 (TF-IDF, logistic regression) and words + style (gradient boosting). Settings are chosen on validation
 articles of the training corpora only.
 
+DistilBERT is fine-tuned at a size a CPU can handle: 1,600 training articles, the first 128 word pieces
+of each, two epochs, fixed settings without tuning, three seeds. It is tested on 400 articles per corpus
+(160 for BuzzFeed). The other models learn from all training articles and full texts, so its scores
+**do not rank it against them**; they show whether the same failures appear.
+
 ## Results
 
 ### 1. Trained on ISOT, tested everywhere (ROC-AUC, 0.5 is chance)
@@ -66,12 +72,17 @@ articles of the training corpora only.
 | **Words + style** | **raw** | 1.000 ± 0.000 | 0.448 ± 0.024 | 0.584 ± 0.013 | **0.343 ± 0.008** |
 | Words + style | dateline removed | 1.000 ± 0.000 | 0.530 ± 0.016 | 0.767 ± 0.019 | 0.506 ± 0.015 |
 | **Words + style** | **full** | 0.997 ± 0.000 | 0.647 ± 0.011 | 0.742 ± 0.011 | 0.801 ± 0.010 |
+| DistilBERT (small sample) | raw | 1.000 ± 0.000 | 0.446 ± 0.018 | 0.592 ± 0.028 | 0.709 ± 0.036 |
+| DistilBERT (small sample) | full | 0.987 ± 0.003 | 0.684 ± 0.021 | 0.676 ± 0.034 | 0.685 ± 0.027 |
 
 - **Style is the trap.** It scores 0.980 at home and points the wrong way on two other corpora. Added
   to words it makes the home score perfect and the transfer worse.
 - **Full cleaning does not lower the ISOT score**, against the expectation. What is left is the
   publisher's house style: the words that speak most for "real" are *said*, weekday names and
   *reporters* (`results/top_words.jsonl`). A random split cannot tell that from truth.
+- **DistilBERT repeats the pattern**: perfect at home on raw text, below chance on McIntire. Full cleaning
+  helps on McIntire and the WELFake remainder, but not on BuzzFeed. Balanced accuracy elsewhere rises from
+  0.515–0.525 to 0.562–0.616.
 - For words alone cleaning makes no clear difference: slightly worse on two corpora, better on one.
 
 ### 2. A disguise without changing the story
@@ -84,8 +95,10 @@ Share of ISOT fake articles caught, before and after adding a dateline and resto
 | **Words + style** | **raw** | **1.000** | **0.000** |
 | Words + style | dateline removed | 0.992 | 0.604 |
 | Words + style | full | 0.970 | 0.970 |
+| DistilBERT (small sample) | raw | 1.000 | 0.000 |
+| DistilBERT (small sample) | full | 0.923 | 0.923 |
 
-The last row is unchanged by construction: full cleaning removes exactly this disguise. It says nothing
+The rows with full cleaning are unchanged by construction: full cleaning removes exactly this disguise. It says nothing
 about articles that are rewritten.
 
 ### 3. Trained on the past of ISOT, tested on its last quarter (balanced accuracy)
@@ -108,6 +121,10 @@ when they disappear in 2017.
 The large gain is on McIntire, whose fake articles come from the same crawl as those of the WELFake
 remainder. On BuzzFeed, which shares no source by design, the change is within the noise of 165 articles.
 
+DistilBERT agrees on McIntire (0.684 to 0.751 with full cleaning, 0.446 to 0.876 on raw text). On BuzzFeed
+the second source even hurts on raw text (0.709 to 0.551); with full cleaning the change is within the
+noise (0.685 to 0.711).
+
 ## Limitations
 - **Labels are given per publisher, not per claim** (BuzzFeed's articles were checked one by one). No
   model here detects falsehood; it says which corpus side a text resembles. It should not be used to
@@ -115,6 +132,8 @@ remainder. On BuzzFeed, which shares no source by design, the change is within t
 - The full cleaning first missed links with lost dots and author footers ("Follow ... on Twitter").
   This showed in the word weights after all scores were known. It was fixed with a test, and only
   those runs were repeated; the conclusions did not change.
+- DistilBERT was trained on a small sample with short texts; a full training run could transfer better or
+  worse. Its size was set from the measured speed before any of its scores.
 - BuzzFeed has only 165 articles, and the spread over seeds does not include that uncertainty.
 - McIntire and the WELFake remainder share the source of their fake articles, so transfer between them
   is not a test on new sources.
@@ -128,6 +147,7 @@ No article is redistributed here. Licences as stated on Kaggle:
 [FakeNewsNet](https://www.kaggle.com/datasets/mdepak/fakenewsnet) (CC BY-NC-SA 4.0),
 [McIntire](https://www.kaggle.com/datasets/nopdev/real-and-fake-news-dataset) (other).
 The [BS Detector crawl](https://www.kaggle.com/datasets/mrisdal/fake-news) (CC0) is used only for the audit.
+The [DistilBERT weights](https://www.kaggle.com/datasets/jojofarhan/distilbert-base-model-uncased) are Apache-2.0.
 
 | Articles (real / fake) | In the files | After removing repeats |
 |---|---|---|
@@ -144,11 +164,14 @@ kaggle datasets download saurabhshahane/fake-news-classification -p data/welfake
 kaggle datasets download mdepak/fakenewsnet -p data/fnn --unzip
 kaggle datasets download nopdev/real-and-fake-news-dataset -p data/mcintire --unzip
 kaggle datasets download mrisdal/fake-news -p data/bsd --unzip
+kaggle datasets download jojofarhan/distilbert-base-model-uncased -f distilbert-base-uncased/model.safetensors -p data/distilbert_st/distilbert-base-uncased
+kaggle datasets download jojofarhan/distilbert-base-model-uncased -f distilbert-base-uncased/vocab.txt -p data/distilbert_st/distilbert-base-uncased
 python -m pytest -q
 python -m scripts.audit
 python -m scripts.prepare      # clean the texts, about 6 minutes
 python -m scripts.shortcuts
 python -m scripts.run          # about 45 minutes on 4 cores
+python -m scripts.bert         # about 2 hours on 4 cores
 python -m scripts.report
 ```
 Finished runs are skipped. No GPU or paid service is needed.
