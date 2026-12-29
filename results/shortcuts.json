@@ -1,0 +1,114 @@
+[
+ {
+  "data": "buzzfeed",
+  "rule": "Reuters dateline",
+  "share_of_real": 0.0,
+  "share_of_fake": 0.0,
+  "balanced_accuracy_if_real": 0.5
+ },
+ {
+  "data": "buzzfeed",
+  "rule": "curly quote",
+  "share_of_real": 0.611764705882353,
+  "share_of_fake": 0.975,
+  "balanced_accuracy_if_real": 0.3183823529411765
+ },
+ {
+  "data": "buzzfeed",
+  "rule": "double space",
+  "share_of_real": 0.0,
+  "share_of_fake": 0.0,
+  "balanced_accuracy_if_real": 0.5
+ },
+ {
+  "data": "buzzfeed",
+  "rule": "no exclamation mark",
+  "share_of_real": 0.8823529411764706,
+  "share_of_fake": 0.5875,
+  "balanced_accuracy_if_real": 0.6474264705882353
+ },
+ {
+  "data": "isot",
+  "rule": "Reuters dateline",
+  "share_of_real": 0.9925625422582827,
+  "share_of_fake": 6.009254251547383e-05,
+  "balanced_accuracy_if_real": 0.9962512248578836
+ },
+ {
+  "data": "isot",
+  "rule": "curly quote",
+  "share_of_real": 0.5146334395827297,
+  "share_of_fake": 0.0,
+  "balanced_accuracy_if_real": 0.7573167197913648
+ },
+ {
+  "data": "isot",
+  "rule": "double space",
+  "share_of_real": 0.7806915869796194,
+  "share_of_fake": 0.9584760531218076,
+  "balanced_accuracy_if_real": 0.4111077669289059
+ },
+ {
+  "data": "isot",
+  "rule": "no exclamation mark",
+  "share_of_real": 0.9660484883608615,
+  "share_of_fake": 0.6846343368787934,
+  "balanced_accuracy_if_real": 0.640707075741034
+ },
+ {
+  "data": "mcintire",
+  "rule": "Reuters dateline",
+  "share_of_real": 0.003417634996582365,
+  "share_of_fake": 0.0,
+  "balanced_accuracy_if_real": 0.5017088174982912
+ },
+ {
+  "data": "mcintire",
+  "rule": "curly quote",
+  "share_of_real": 0.5820232399179768,
+  "share_of_fake": 0.8501019714479946,
+  "balanced_accuracy_if_real": 0.3659606342349911
+ },
+ {
+  "data": "mcintire",
+  "rule": "double space",
+  "share_of_real": 0.0,
+  "share_of_fake": 0.09653297076818491,
+  "balanced_accuracy_if_real": 0.45173351461590755
+ },
+ {
+  "data": "mcintire",
+  "rule": "no exclamation mark",
+  "share_of_real": 0.8568010936431989,
+  "share_of_fake": 0.7029231815091774,
+  "balanced_accuracy_if_real": 0.5769389560670107
+ },
+ {
+  "data": "welfake_rest",
+  "rule": "Reuters dateline",
+  "share_of_real": 0.0007701935111196688,
+  "share_of_fake": 0.00014858841010401187,
+  "balanced_accuracy_if_real": 0.5003108025505079
+ },
+ {
+  "data": "welfake_rest",
+  "rule": "curly quote",
+  "share_of_real": 0.990661403677674,
+  "share_of_fake": 0.8040118870728084,
+  "balanced_accuracy_if_real": 0.5933247583024328
+ },
+ {
+  "data": "welfake_rest",
+  "rule": "double space",
+  "share_of_real": 0.9941272744777125,
+  "share_of_fake": 0.11411589895988113,
+  "balanced_accuracy_if_real": 0.9400056877589157
+ },
+ {
+  "data": "welfake_rest",
+  "rule": "no exclamation mark",
+  "share_of_real": 0.8482718783094253,
+  "share_of_fake": 0.6995542347696879,
+  "balanced_accuracy_if_real": 0.5743588217698686
+ }
+]

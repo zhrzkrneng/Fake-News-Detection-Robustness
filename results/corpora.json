@@ -1,0 +1,26 @@
+{
+ "buzzfeed": {
+  "before_real": 91,
+  "before_fake": 91,
+  "after_real": 85,
+  "after_fake": 80
+ },
+ "isot": {
+  "before_real": 21417,
+  "before_fake": 23481,
+  "after_real": 20706,
+  "after_fake": 16641
+ },
+ "mcintire": {
+  "before_real": 3171,
+  "before_fake": 3164,
+  "after_real": 2926,
+  "after_fake": 2942
+ },
+ "welfake_rest": {
+  "before_real": 35028,
+  "before_fake": 37106,
+  "after_real": 10387,
+  "after_fake": 6730
+ }
+}

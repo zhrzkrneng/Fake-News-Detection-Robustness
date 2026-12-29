@@ -1,0 +1,9 @@
+{
+ "share of ISOT articles found in WELFake": 1.0,
+ "share of McIntire articles found in WELFake": 1.0,
+ "share of ISOT fake articles labelled 1 in WELFake": 1.0,
+ "repeated texts within ISOT": 5628,
+ "PolitiFact fake and real files identical": true,
+ "share of McIntire fake articles from the BS Detector crawl": 1.0,
+ "share of the other WELFake fake articles from that crawl": 0.993747557639703
+}
