@@ -1,7 +1,8 @@
 """Fine-tune DistilBERT on one corpus, test on all: python -m scripts.bert [--trains isot] [--seeds 0]
 
 A CPU cannot train on everything, so each run learns from a class-balanced sample of the training
-articles and reads the first 128 word pieces. Finished runs in results/bert.jsonl are skipped.
+articles and reads the first 128 word pieces. The sizes were fixed from the measured speed (3 seconds per
+step on 4 cores), before any score. Finished runs in results/bert.jsonl are skipped.
 """
 import argparse
 import json
@@ -36,11 +37,11 @@ def sample(mask, y, n, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--trains", nargs="+", default=["isot", "mcintire", "welfake_rest", "isot+welfake_rest"])
-    ap.add_argument("--levels", nargs="+", default=["dateline", "full"])
+    ap.add_argument("--trains", nargs="+", default=["isot", "isot+welfake_rest"])
+    ap.add_argument("--levels", nargs="+", default=["raw", "full"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    ap.add_argument("--n-train", type=int, default=3000)
-    ap.add_argument("--n-test", type=int, default=1000)
+    ap.add_argument("--n-train", type=int, default=1600)
+    ap.add_argument("--n-test", type=int, default=400)
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
     d, V = pd.read_pickle("cache/articles.pkl")

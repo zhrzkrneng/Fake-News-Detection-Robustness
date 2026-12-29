@@ -8,19 +8,19 @@
  "isot": {
   "before_real": 21417,
   "before_fake": 23481,
-  "after_real": 20706,
-  "after_fake": 16641
+  "after_real": 20765,
+  "after_fake": 16642
  },
  "mcintire": {
   "before_real": 3171,
   "before_fake": 3164,
-  "after_real": 2926,
-  "after_fake": 2942
+  "after_real": 2927,
+  "after_fake": 2945
  },
  "welfake_rest": {
   "before_real": 35028,
   "before_fake": 37106,
-  "after_real": 10387,
-  "after_fake": 6730
+  "after_real": 10383,
+  "after_fake": 6729
  }
 }
