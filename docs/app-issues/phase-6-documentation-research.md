@@ -33,10 +33,10 @@
 
 **Checklist**
 
-- [ ] Write the test: CI installs from `requirements.txt` and runs the report.
-- [ ] Add both packages, pin the versions above, state Python 3.13, and add SHA-256 sums of the data files.
-- [ ] Verify: The README steps run in a new environment.
-- [ ] Update the tracker in [README.md](README.md)
+- [ ] Write the test: CI installs from `requirements.txt` and runs the report (open with FN-12; done once by hand in an empty environment).
+- [x] Add both packages, pin the versions above, state Python 3.13, and add SHA-256 sums of the data files.
+- [x] Verify: The README steps run in a new environment.
+- [x] Update the tracker in [README.md](README.md)
 
 ## FN-14: Missing citations and code licence
 

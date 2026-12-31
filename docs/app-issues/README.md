@@ -29,7 +29,7 @@ reproduction. P2: reliability or quality. P3: limited impact.
 `[ ]` not started, `[/]` in progress, `[x]` completed, `[!]` blocked
 
 - [x] FN-09: Finished runs are skipped without checking data or code version; no predictions are kept
-- [/] FN-13: The report fails after a clean install, and versions are not pinned (waiting for the final check of the README steps in a new copy)
+- [x] FN-13: The report fails after a clean install, and versions are not pinned
 - [x] FN-01: Raw and dateline scores come from an older article set than the full-cleaning scores
 - [/] FN-03: Published data counts and rule scores are stale (numbers corrected; the automatic check of README numbers is still to be added)
 - [x] FN-02: The headline "It learned punctuation" is not what the raw disguise result shows
