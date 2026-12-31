@@ -1,0 +1,21 @@
+{
+ "data_version": "cd97e15f8ea6",
+ "parts": {
+  "test": {
+   "articles": 9506,
+   "share_fake": 0.11687355354512939
+  },
+  "train": {
+   "articles": 20425,
+   "share_fake": 0.5964749082007343
+  },
+  "unused": {
+   "articles": 1800,
+   "share_fake": 1.0
+  },
+  "valid": {
+   "articles": 5676,
+   "share_fake": 0.2727272727272727
+  }
+ }
+}
