@@ -7,10 +7,14 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 
+SETTINGS = dict(boost=dict(n_estimators=400, max_depth=4, learning_rate=.1, subsample=.8, colsample_bytree=.5,
+                           tree_method="hist", early_stopping_rounds=20, eval_metric="logloss"),
+                words=dict(min_df=3, max_features=50_000, sublinear_tf=True, token_pattern=r"(?u)\S+"),
+                C=[1, 10], top_words=5000)
+
+
 def boost(X, y, Xv, yv, seed):
-    m = xgb.XGBClassifier(n_estimators=400, max_depth=4, learning_rate=.1, subsample=.8, colsample_bytree=.5,
-                          tree_method="hist", early_stopping_rounds=20, eval_metric="logloss",
-                          random_state=seed, n_jobs=1)
+    m = xgb.XGBClassifier(**SETTINGS["boost"], random_state=seed, n_jobs=1)
     m.fit(X, y, eval_set=[(Xv, yv)], verbose=False)
     return lambda Z: m.predict_proba(Z)[:, 1]
 
@@ -19,11 +23,11 @@ def fit_all(train, valid, seed):
     """train and valid are (texts, style matrix, labels). Vocabulary and settings never see test text."""
     (t, s, y), (tv, sv, yv) = train, valid
     length, style = boost(s[:, :1], y, sv[:, :1], yv, seed), boost(s, y, sv, yv, seed)
-    vec = TfidfVectorizer(min_df=3, max_features=50_000, sublinear_tf=True, token_pattern=r"(?u)\S+")
+    vec = TfidfVectorizer(**SETTINGS["words"])
     X, Xv = vec.fit_transform(t), vec.transform(tv)
-    fits = [LogisticRegression(C=c, max_iter=1000).fit(X, y) for c in (1, 10)]
+    fits = [LogisticRegression(C=c, max_iter=1000).fit(X, y) for c in SETTINGS["C"]]
     words = max(fits, key=lambda m: roc_auc_score(yv, m.decision_function(Xv)))
-    top = np.argsort(-np.asarray(X.mean(axis=0)).ravel())[:5000]
+    top = np.argsort(-np.asarray(X.mean(axis=0)).ravel())[:SETTINGS["top_words"]]
     join = lambda A, b: hstack([A[:, top], csr_matrix(b)], format="csr")
     both = boost(join(X, s), y, join(Xv, sv), yv, seed)
     scorers = {"length": lambda t, s: length(s[:, :1]), "style": lambda t, s: style(s),

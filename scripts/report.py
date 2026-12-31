@@ -8,6 +8,8 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from newsrobust.runs import one_version  # noqa: E402
+
 RES = Path("results")
 LEVELS = ["raw", "dateline", "full"]
 CORPORA = {"isot": "ISOT", "mcintire": "McIntire", "welfake_rest": "WELFake remainder", "buzzfeed": "BuzzFeed"}
@@ -77,7 +79,11 @@ def quote_figure():
 
 
 def main():
-    d = pd.concat(pd.read_json(p, lines=True) for p in (RES / "runs.jsonl", RES / "bert.jsonl") if p.exists())
+    files = [pd.read_json(p, lines=True) for p in (RES / "runs.jsonl", RES / "bert.jsonl") if p.exists()]
+    for f in files:
+        one_version(f, "version")
+    d, changes = pd.concat(files), pd.read_json(RES / "changes.json")
+    one_version(pd.concat([d, changes, pd.read_json(RES / "shortcuts.json")]), "data_version")
     d["level"] = pd.Categorical(d["level"], LEVELS)
     d["test"] = pd.Categorical(d["test"], list(CORPORA))
     d = d.sort_values(["train", "model", "level"])
@@ -90,12 +96,20 @@ def main():
     for value, name in (("auc", "ROC-AUC"), ("balanced_accuracy", "Balanced accuracy"), ("accuracy", "Accuracy")):
         add(f"{name} by test corpus", pivot(random, "test", value))
     own = d[(d["test"] == "isot") & d["train"].str.contains("isot") & (d["split"] == "random")]
-    caught = own.melt(["train", "model", "level"], ["fake_caught", "disguised_fake_caught"], "articles")
+    caught = own.melt(["train", "model", "level"], ["fake_caught", "dateline_only_fake_caught", "punctuation_only_fake_caught",
+                                                     "disguised_fake_caught"], "articles")
     add("ISOT fake articles caught, plain and dressed as Reuters reports", pivot(caught, "articles", "value"))
     both = pd.concat([time, random[(random["test"] == "isot") & (random["train"] == "isot")
                                    & (random["model"] != "DistilBERT")]])
     for value, name in (("auc", "ROC-AUC"), ("balanced_accuracy", "Balanced accuracy")):
         add(f"ISOT, random split against training on the past: {name}", pivot(both, "split", value))
+    changes["change [95% interval]"] = [f"{c:+.3f} [{a:+.3f}, {b:+.3f}]" for c, a, b in
+                                        changes[["change", "low", "high"]].to_numpy()]
+    for k in ("before", "after"):
+        changes[k] = [f"{m:.3f} [{a:.3f}, {b:.3f}]" for m, a, b in changes[[k, k + "_low", k + "_high"]].to_numpy()]
+    changes["test"] = changes["test"].map(CORPORA)
+    add("Change of the ROC-AUC from raw text to full cleaning, 95% bootstrap intervals over articles",
+        changes[["train", "model", "test", "before", "after", "change [95% interval]"]].set_index("train"))
     (RES / "tables.md").write_text("\n".join(out))
     (RES / "figures").mkdir(exist_ok=True)
     transfer_figure(random)

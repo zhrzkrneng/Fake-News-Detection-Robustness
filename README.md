@@ -3,6 +3,8 @@
 Fake-news detectors report 95% accuracy and more. How much of that survives when the marks of the
 source are removed, and when the model is tested on another corpus?
 
+*The scores below are being recomputed on one data version after an [audit](docs/audits/comprehensive-audit.md); some will change slightly.*
+
 **Short answer**
 - **The score at home says almost nothing.** A model trained on the popular ISOT corpus reaches a
   ROC-AUC of 1.000 there and 0.343 on BuzzFeed articles, which is worse than guessing.

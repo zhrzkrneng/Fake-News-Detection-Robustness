@@ -33,8 +33,21 @@ def full(text):
 LEVELS = {"raw": lambda t: t, "dateline": book, "full": full}
 
 
+def add_dateline(text):
+    return "WASHINGTON (Reuters) - " + text
+
+
+def restore_punctuation(text):
+    """Give a text the apostrophes and quotes of the real articles, and no exclamation marks."""
+    text = re.sub(r"(\w) s ", r"\1’s ", text)
+    return re.sub(r'"([^"]*)"', r"“\1”", text).replace("!", ".")
+
+
 def disguise(text):
     """Dress an article as a Reuters report without touching its story."""
-    text = re.sub(r"(\w) s ", r"\1’s ", text)
-    text = re.sub(r'"([^"]*)"', r"“\1”", text).replace("!", ".")
-    return "WASHINGTON (Reuters) - " + text
+    return add_dateline(restore_punctuation(text))
+
+
+# Both marks at once and each alone, to see which one a model relies on
+DISGUISES = {"disguised_fake_caught": disguise, "dateline_only_fake_caught": add_dateline,
+             "punctuation_only_fake_caught": restore_punctuation}

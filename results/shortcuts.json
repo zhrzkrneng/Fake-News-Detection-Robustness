@@ -1,5 +1,6 @@
 [
  {
+  "data_version": "cd97e15f8ea6",
   "data": "buzzfeed",
   "rule": "Reuters dateline",
   "share_of_real": 0.0,
@@ -7,6 +8,7 @@
   "balanced_accuracy_if_real": 0.5
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "buzzfeed",
   "rule": "curly quote",
   "share_of_real": 0.611764705882353,
@@ -14,6 +16,7 @@
   "balanced_accuracy_if_real": 0.3183823529411765
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "buzzfeed",
   "rule": "double space",
   "share_of_real": 0.0,
@@ -21,6 +24,7 @@
   "balanced_accuracy_if_real": 0.5
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "buzzfeed",
   "rule": "no exclamation mark",
   "share_of_real": 0.8823529411764706,
@@ -28,87 +32,99 @@
   "balanced_accuracy_if_real": 0.6474264705882353
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "isot",
   "rule": "Reuters dateline",
-  "share_of_real": 0.9925625422582827,
-  "share_of_fake": 6.009254251547383e-05,
-  "balanced_accuracy_if_real": 0.9962512248578836
+  "share_of_real": 0.9897423549241512,
+  "share_of_fake": 6.008893161879582e-05,
+  "balanced_accuracy_if_real": 0.9948411329962661
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "isot",
   "rule": "curly quote",
-  "share_of_real": 0.5146334395827297,
+  "share_of_real": 0.5152419937394654,
   "share_of_fake": 0.0,
-  "balanced_accuracy_if_real": 0.7573167197913648
+  "balanced_accuracy_if_real": 0.7576209968697327
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "isot",
   "rule": "double space",
-  "share_of_real": 0.7806915869796194,
-  "share_of_fake": 0.9584760531218076,
-  "balanced_accuracy_if_real": 0.4111077669289059
+  "share_of_real": 0.7813147122562003,
+  "share_of_fake": 0.9584184593197933,
+  "balanced_accuracy_if_real": 0.4114481264682035
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "isot",
   "rule": "no exclamation mark",
-  "share_of_real": 0.9660484883608615,
-  "share_of_fake": 0.6846343368787934,
-  "balanced_accuracy_if_real": 0.640707075741034
+  "share_of_real": 0.9633517938839393,
+  "share_of_fake": 0.6845931979329407,
+  "balanced_accuracy_if_real": 0.6393792979754993
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "mcintire",
   "rule": "Reuters dateline",
-  "share_of_real": 0.003417634996582365,
+  "share_of_real": 0.0034164673727365906,
   "share_of_fake": 0.0,
-  "balanced_accuracy_if_real": 0.5017088174982912
+  "balanced_accuracy_if_real": 0.5017082336863683
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "mcintire",
   "rule": "curly quote",
-  "share_of_real": 0.5820232399179768,
-  "share_of_fake": 0.8501019714479946,
-  "balanced_accuracy_if_real": 0.3659606342349911
+  "share_of_real": 0.5818243935770413,
+  "share_of_fake": 0.8502546689303905,
+  "balanced_accuracy_if_real": 0.3657848623233254
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "mcintire",
   "rule": "double space",
   "share_of_real": 0.0,
-  "share_of_fake": 0.09653297076818491,
-  "balanced_accuracy_if_real": 0.45173351461590755
+  "share_of_fake": 0.09643463497453311,
+  "balanced_accuracy_if_real": 0.45178268251273346
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "mcintire",
   "rule": "no exclamation mark",
-  "share_of_real": 0.8568010936431989,
-  "share_of_fake": 0.7029231815091774,
-  "balanced_accuracy_if_real": 0.5769389560670107
+  "share_of_real": 0.8568500170823369,
+  "share_of_fake": 0.7032258064516129,
+  "balanced_accuracy_if_real": 0.5768121053153621
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "welfake_rest",
   "rule": "Reuters dateline",
-  "share_of_real": 0.0007701935111196688,
-  "share_of_fake": 0.00014858841010401187,
-  "balanced_accuracy_if_real": 0.5003108025505079
+  "share_of_real": 0.0007704902244052779,
+  "share_of_fake": 0.0001486104919007282,
+  "balanced_accuracy_if_real": 0.5003109398662523
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "welfake_rest",
   "rule": "curly quote",
-  "share_of_real": 0.990661403677674,
-  "share_of_fake": 0.8040118870728084,
-  "balanced_accuracy_if_real": 0.5933247583024328
+  "share_of_real": 0.9907541173071367,
+  "share_of_fake": 0.8044285926586418,
+  "balanced_accuracy_if_real": 0.5931627623242475
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "welfake_rest",
   "rule": "double space",
-  "share_of_real": 0.9941272744777125,
-  "share_of_fake": 0.11411589895988113,
-  "balanced_accuracy_if_real": 0.9400056877589157
+  "share_of_real": 0.9941250120389098,
+  "share_of_fake": 0.11383563679595779,
+  "balanced_accuracy_if_real": 0.940144687621476
  },
  {
+  "data_version": "cd97e15f8ea6",
   "data": "welfake_rest",
   "rule": "no exclamation mark",
-  "share_of_real": 0.8482718783094253,
-  "share_of_fake": 0.6995542347696879,
-  "balanced_accuracy_if_real": 0.5743588217698686
+  "share_of_real": 0.8482134257921603,
+  "share_of_fake": 0.699806806360529,
+  "balanced_accuracy_if_real": 0.5742033097158157
  }
 ]

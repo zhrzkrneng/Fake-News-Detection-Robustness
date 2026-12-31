@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from newsrobust.clean import book, disguise, full
+from newsrobust.clean import DISGUISES, add_dateline, book, disguise, full, restore_punctuation
 from newsrobust.data import random_split, remove_repeats, time_split
 from newsrobust.features import NAMES, style_matrix
 
@@ -76,3 +76,11 @@ def test_disguise_disappears_after_full_cleaning():
     text = 'Trump s aide said "never again" on Monday! Williams s son left.'
     assert disguise(text).startswith("WASHINGTON (Reuters) - Trump’s aide said “never again”")
     assert full(disguise(text)) == full(text)
+
+
+def test_the_two_parts_of_the_disguise_are_separate_and_add_up():
+    text = 'Trump s aide said "never again" on Monday!'
+    assert add_dateline(text) == "WASHINGTON (Reuters) - " + text
+    assert restore_punctuation(text) == "Trump’s aide said “never again” on Monday."
+    assert add_dateline(restore_punctuation(text)) == disguise(text)
+    assert set(DISGUISES) == {"disguised_fake_caught", "dateline_only_fake_caught", "punctuation_only_fake_caught"}
