@@ -30,10 +30,10 @@ The key of a finished run is `(train, split, level, seed)`, for DistilBERT `(tra
 
 **Checklist**
 
-- [ ] Write the test: Two data hashes give two keys; mixed results raise an error.
-- [ ] Write a hash of the prepared articles and the settings into each row, include it in the key, refuse mixed hashes in `scripts.report`, and store predictions in `cache/`.
-- [ ] Verify: After a change of the data, all affected runs are repeated; the report stops on mixed hashes.
-- [ ] Update the tracker in [README.md](README.md)
+- [x] Write the test: Two data hashes give two keys; mixed results raise an error.
+- [x] Write a hash of the prepared articles and the settings into each row, include it in the key, refuse mixed hashes in `scripts.report`, and store predictions in `cache/`.
+- [x] Verify: After a change of the data, all affected runs are repeated; the report stops on mixed hashes.
+- [x] Update the tracker in [README.md](README.md)
 
 ## FN-12: Tests cover data preparation only; there is no CI
 

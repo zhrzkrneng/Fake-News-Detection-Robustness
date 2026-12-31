@@ -28,16 +28,16 @@ reproduction. P2: reliability or quality. P3: limited impact.
 ## Progress tracker
 `[ ]` not started, `[/]` in progress, `[x]` completed, `[!]` blocked
 
-- [ ] FN-09: Finished runs are skipped without checking data or code version; no predictions are kept
-- [ ] FN-13: The report fails after a clean install, and versions are not pinned
-- [ ] FN-01: Raw and dateline scores come from an older article set than the full-cleaning scores
-- [ ] FN-03: Published data counts and rule scores are stale
-- [ ] FN-02: The headline "It learned punctuation" is not what the raw disguise result shows
-- [ ] FN-08: Spread over seeds is shown where uncertainty over articles is needed
-- [ ] FN-07: Cases where cleaning does not help or hurts are not reported
-- [ ] FN-10: A fixed 0.5 threshold mixes a changed class balance with a loss of ranking
-- [ ] FN-04: BuzzFeed is described as sharing no source, but some publishers overlap
-- [ ] FN-05: The WELFake remainder has a near-perfect spacing shortcut that the README omits
+- [x] FN-09: Finished runs are skipped without checking data or code version; no predictions are kept
+- [/] FN-13: The report fails after a clean install, and versions are not pinned (waiting for the final check of the README steps in a new copy)
+- [x] FN-01: Raw and dateline scores come from an older article set than the full-cleaning scores
+- [/] FN-03: Published data counts and rule scores are stale (numbers corrected; the automatic check of README numbers is still to be added)
+- [x] FN-02: The headline "It learned punctuation" is not what the raw disguise result shows
+- [/] FN-08: Spread over seeds is shown where uncertainty over articles is needed (intervals added for raw against full cleaning; not yet for the comparison of training corpora or in the figure)
+- [x] FN-07: Cases where cleaning does not help or hurts are not reported
+- [/] FN-10: A fixed 0.5 threshold mixes a changed class balance with a loss of ranking (ROC-AUC and class balance added; a threshold chosen on validation data is still to be added)
+- [/] FN-04: BuzzFeed is described as sharing no source, but some publishers overlap (wording corrected in the README; the measured overlap is still to be added to the results)
+- [x] FN-05: The WELFake remainder has a near-perfect spacing shortcut that the README omits
 - [ ] FN-12: Tests cover data preparation only; there is no CI
 - [ ] FN-11: DistilBERT has no matched baseline
 - [ ] FN-06: Near-duplicates survive the first-30-words rule

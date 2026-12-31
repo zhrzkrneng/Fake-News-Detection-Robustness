@@ -34,8 +34,8 @@ No finding is rated critical. This phase holds the one that affects the validity
 
 **Checklist**
 
-- [ ] Write the test: A test on `results/runs.jsonl` that `n` is equal across levels.
-- [ ] Delete the raw and dateline rows by script, rerun them on the current cache, rebuild tables, figure and README, and correct the limitation note.
-- [ ] Verify: For every `split, test`, all levels have one `n`; a rerun of any run gives the stored values; the README quotes the new values.
-- [ ] Update the tracker in [README.md](README.md)
+- [x] Write the test: A test on `results/runs.jsonl` that `n` is equal across levels.
+- [x] Delete the raw and dateline rows by script, rerun them on the current cache, rebuild tables, figure and README, and correct the limitation note.
+- [x] Verify: For every `split, test`, all levels have one `n`; a rerun of any run gives the stored values; the README quotes the new values.
+- [x] Update the tracker in [README.md](README.md)
 

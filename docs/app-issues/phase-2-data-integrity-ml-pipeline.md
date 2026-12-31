@@ -104,10 +104,10 @@ Double spaces occur in 99.4% of its real articles and 11.4% of its fake ones: a 
 
 **Checklist**
 
-- [ ] Write the test: Covered by the README number check of FN-03.
-- [ ] Add it to the README audit section, and note that full cleaning removes it.
-- [ ] Verify: README lists the rule with its current value.
-- [ ] Update the tracker in [README.md](README.md)
+- [x] Write the test: Covered by the README number check of FN-03.
+- [x] Add it to the README audit section, and note that full cleaning removes it.
+- [x] Verify: README lists the rule with its current value.
+- [x] Update the tracker in [README.md](README.md)
 
 ## FN-06: Near-duplicates survive the first-30-words rule
 

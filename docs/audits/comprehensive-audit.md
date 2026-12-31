@@ -1,7 +1,7 @@
 # Comprehensive Audit
 
 Audited version: commit `699cfa5`, 31 December 2026. No source code, data or result file was changed.
-The remediation plan is in [`docs/app-issues/`](../app-issues/README.md).
+This report describes that version and is not updated. Progress since then is in [`docs/app-issues/`](../app-issues/README.md).
 
 ## A. Executive summary
 **Purpose.** The project asks how much of a fake-news detector's accuracy survives when marks of the source

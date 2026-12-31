@@ -36,10 +36,10 @@ Ablation on the rerun (words + style, trained on ISOT, five seeds, share of ISOT
 
 **Checklist**
 
-- [ ] Write the test: The two parts composed equal `disguise()`; each leaves the other mark untouched.
-- [ ] Add both single-part disguises to `scripts/run.py` and `scripts/bert.py`, report them, and reword the headline.
-- [ ] Verify: The table shows both parts separately and the headline matches it.
-- [ ] Update the tracker in [README.md](README.md)
+- [x] Write the test: The two parts composed equal `disguise()`; each leaves the other mark untouched.
+- [x] Add both single-part disguises to `scripts/run.py` and `scripts/bert.py`, report them, and reword the headline.
+- [x] Verify: The table shows both parts separately and the headline matches it.
+- [x] Update the tracker in [README.md](README.md)
 
 ## FN-07: Cases where cleaning does not help or hurts are not reported
 
@@ -82,10 +82,10 @@ The intervals are not corrected for multiple comparisons.
 
 **Checklist**
 
-- [ ] Write the test: Covered by the README number check of FN-03.
-- [ ] Reword the headline, add a table for the other training corpora, and replace "no clear difference" for words on the WELFake remainder.
-- [ ] Verify: Every training corpus appears in the README with its raw-to-full change.
-- [ ] Update the tracker in [README.md](README.md)
+- [x] Write the test: Covered by the README number check of FN-03.
+- [x] Reword the headline, add a table for the other training corpora, and replace "no clear difference" for words on the WELFake remainder.
+- [x] Verify: Every training corpus appears in the README with its raw-to-full change.
+- [x] Update the tracker in [README.md](README.md)
 
 ## FN-08: Spread over seeds is shown where uncertainty over articles is needed
 
