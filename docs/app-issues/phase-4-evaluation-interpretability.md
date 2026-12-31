@@ -82,7 +82,7 @@ The intervals are not corrected for multiple comparisons.
 
 **Checklist**
 
-- [x] Write the test: Covered by the README number check of FN-03.
+- [ ] Write the test: Covered by the README number check of FN-03 (open; checked by hand for now).
 - [x] Reword the headline, add a table for the other training corpora, and replace "no clear difference" for words on the WELFake remainder.
 - [x] Verify: Every training corpus appears in the README with its raw-to-full change.
 - [x] Update the tracker in [README.md](README.md)
